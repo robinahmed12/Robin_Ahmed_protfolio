@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import {
   Dialog,
-  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
@@ -32,6 +31,7 @@ export default function ContactActions({
   triggerClassName?: string;
   children: React.ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const isEmail = type === "email";
   const telHref = `tel:${value.replace(/\s/g, "")}`;
@@ -48,7 +48,7 @@ export default function ContactActions({
   }
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         render={
           <button
@@ -70,58 +70,46 @@ export default function ContactActions({
           <DialogDescription>
             {isEmail
               ? "Use my email for job opportunities, freelance work, or project inquiries."
-              : "Reach me by phone or WhatsApp — I'm happy to connect."}
+              : "Call me or send a message on WhatsApp."}
           </DialogDescription>
         </DialogHeader>
 
-        <div className="rounded-3xl bg-muted/60 px-4 py-3.5 text-center dark:bg-muted/40">
+        <div className="bg-muted px-4 py-3.5 text-center">
           <p className="text-sm font-medium break-all">{value}</p>
         </div>
 
         <div className="grid gap-2">
           {isEmail && (
-            <DialogClose
-              nativeButton={false}
-              render={
-                <a
-                  href={`mailto:${value}`}
-                  className={buttonVariants({ variant: "outline", className: "w-full" })}
-                >
-                  <Mail data-icon="inline-start" />
-                  Open mail client
-                </a>
-              }
-            />
+            <a
+              href={`mailto:${value}`}
+              onClick={() => setOpen(false)}
+              className={buttonVariants({ variant: "outline", className: "w-full" })}
+            >
+              <Mail data-icon="inline-start" />
+              Open mail client
+            </a>
           )}
 
           {!isEmail && (
             <>
-              <DialogClose
-                nativeButton={false}
-                render={
-                  <a
-                    href={telHref}
-                    className={buttonVariants({ variant: "outline", className: "w-full" })}
-                  >
-                    <PhoneIcon data-icon="inline-start" />
-                    Call now
-                  </a>
-                }
-              />
-              <DialogClose
-                nativeButton={false}
-                render={
-                  <a
-                    href={waHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={buttonVariants({ variant: "outline", className: "w-full" })}
-                  >
-                    <MessageCircle data-icon="inline-start" />
-                    Message on WhatsApp
-                  </a>
-                }
-              />
+              <a
+                href={telHref}
+                onClick={() => setOpen(false)}
+                className={buttonVariants({ variant: "outline", className: "w-full" })}
+              >
+                <PhoneIcon data-icon="inline-start" />
+                Call now
+              </a>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setOpen(false)}
+                className={buttonVariants({ variant: "outline", className: "w-full" })}
+              >
+                <MessageCircle data-icon="inline-start" />
+                Message on WhatsApp
+              </a>
             </>
           )}
         </div>
@@ -139,6 +127,7 @@ export default function ContactActions({
             )}
             {copied ? "Copied!" : "Copy"}
           </Button>
+          <span className="sr-only" role="status">{copied ? "Copied to clipboard" : ""}</span>
         </DialogFooter>
       </DialogContent>
     </Dialog>

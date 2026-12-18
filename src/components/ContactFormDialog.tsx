@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Check, Loader2, Send } from "lucide-react";
 import {
   Dialog,
@@ -15,9 +15,9 @@ import {
 import { Button } from "@/components/ui/button";
 
 const inputClass =
-  "w-full rounded-2xl border-none bg-muted/60 px-4 py-2.5 text-[13px] text-foreground placeholder:text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/30 dark:bg-muted/40";
+  "w-full rounded-sm border border-input bg-background px-3 py-2.5 text-base text-foreground placeholder:text-muted-foreground";
 
-const labelClass = "text-[12px] font-medium text-muted-foreground";
+const labelClass = "text-sm font-medium text-foreground";
 
 export default function ContactFormDialog({
   recipientEmail,
@@ -35,6 +35,7 @@ export default function ContactFormDialog({
     "idle"
   );
   const [error, setError] = useState("");
+  const pending = useRef<AbortController | null>(null);
 
   function reset() {
     setValues({ name: "", email: "", subject: "", message: "" });
@@ -44,7 +45,12 @@ export default function ContactFormDialog({
 
   function handleOpenChange(next: boolean) {
     setOpen(next);
-    if (next) reset();
+    if (next) {
+      reset();
+    } else {
+      pending.current?.abort();
+      pending.current = null;
+    }
   }
 
   function update(field: keyof typeof values, value: string) {
@@ -53,8 +59,10 @@ export default function ContactFormDialog({
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "sending") return;
+    if (pending.current) return;
 
+    const request = new AbortController();
+    pending.current = request;
     setStatus("sending");
     setError("");
 
@@ -64,8 +72,9 @@ export default function ContactFormDialog({
         body.append(key, value);
       }
 
-      const res = await fetch("/api/contact", { method: "POST", body });
+      const res = await fetch("/api/contact", { method: "POST", body, signal: request.signal });
       const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (request.signal.aborted) return;
 
       if (!res.ok) {
         setStatus("error");
@@ -77,10 +86,13 @@ export default function ContactFormDialog({
 
       setStatus("done");
     } catch {
+      if (request.signal.aborted) return;
       setStatus("error");
       setError(
         "Network error. Please check your connection and try again, or email me directly."
       );
+    } finally {
+      if (pending.current === request) pending.current = null;
     }
   }
 
@@ -88,10 +100,10 @@ export default function ContactFormDialog({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger
         render={
-          <Button size="lg" className="mt-8">
-            <Send data-icon="inline-start" />
+          <button type="button" className="action action-primary">
+            <Send aria-hidden="true" />
             Send a message
-          </Button>
+          </button>
         }
       />
 
@@ -99,14 +111,13 @@ export default function ContactFormDialog({
         <DialogHeader>
           <DialogTitle>Send a message</DialogTitle>
           <DialogDescription>
-            This goes straight to my inbox ({recipientEmail}). I usually reply
-            within a day.
+            Your message goes to {recipientEmail}.
           </DialogDescription>
         </DialogHeader>
 
         {status === "done" ? (
           <>
-            <div className="flex flex-col items-center gap-3 rounded-3xl bg-muted/60 py-10 text-center dark:bg-muted/40">
+            <div role="status" className="flex flex-col items-center gap-3 bg-muted py-8 text-center">
               <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-brand">
                 <Check className="size-6" />
               </span>
@@ -116,7 +127,7 @@ export default function ContactFormDialog({
                 can.
               </p>
             </div>
-            <DialogFooter showCloseButton>
+            <DialogFooter>
               <DialogClose render={<Button variant="outline" />}>
                 Close
               </DialogClose>
@@ -130,6 +141,7 @@ export default function ContactFormDialog({
                 <input
                   className={inputClass}
                   name="name"
+                  autoComplete="name"
                   value={values.name}
                   onChange={(e) => update("name", e.target.value)}
                   placeholder="John Doe"
@@ -143,6 +155,7 @@ export default function ContactFormDialog({
                   className={inputClass}
                   name="email"
                   type="email"
+                  autoComplete="email"
                   value={values.email}
                   onChange={(e) => update("email", e.target.value)}
                   placeholder="john@example.com"
@@ -176,7 +189,7 @@ export default function ContactFormDialog({
             </label>
 
             {status === "error" && (
-              <p className="rounded-2xl bg-destructive/10 px-4 py-2.5 text-[13px] text-destructive">
+              <p role="alert" className="bg-destructive/10 px-4 py-2.5 text-sm text-destructive">
                 {error}
               </p>
             )}

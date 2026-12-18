@@ -1,47 +1,31 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-});
+const heading = Space_Grotesk({ subsets: ["latin"], variable: "--type-heading", display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--type-body", display: "swap" });
+const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: "400", variable: "--type-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Robin Ahmed — Software Developer",
+  title: "Robin Ahmed | Software Engineering Portfolio",
   description:
-    "Portfolio of Robin Ahmed, a full stack developer working with React, Next.js, Angular, Node.js, and .NET.",
+    "Robin Ahmed is a software developer in Dhaka, Bangladesh. Explore his full-stack projects and spec-driven approach to agentic engineering.",
 };
 
-// Runs before paint so the page never flashes the wrong theme.
-// Uses the saved choice, otherwise the visitor's system preference.
 const themeInitScript = `
-(function () {
-  try {
-    var stored = localStorage.getItem('theme');
-    var dark = stored
-      ? stored === 'dark'
-      : window.matchMedia('(prefers-color-scheme: dark)').matches;
-    document.documentElement.classList.toggle('dark', dark);
-  } catch (e) {}
-})();
+try {
+  const saved = localStorage.getItem("theme");
+  document.documentElement.classList.toggle("dark",
+    saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+} catch {}
 `;
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={jetbrainsMono.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body>
-        <TooltipProvider>{children}</TooltipProvider>
-      </body>
+    <html lang="en" className={`${heading.variable} ${body.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: themeInitScript }} /></head>
+      <body id="top"><TooltipProvider>{children}</TooltipProvider></body>
     </html>
   );
 }

@@ -25,14 +25,67 @@
   ],
   "skills": {
     "Frontend": ["HTML5", "CSS3", "JavaScript", "TypeScript", "Angular", "React.js", "Next.js", "Tailwind CSS", "Responsive Design"],
-    "Backend": ["Node.js", "Express.js", "REST APIs", "JWT Authentication", "Role-Based Access Control (RBAC)"],
-    "Validation / State": ["Zod", "React Hook Form", "TanStack Form", "TanStack Query"],
-    "ORM / Database": ["Prisma ORM", "PostgreSQL", "SQL Server"],
-    "Caching / Background Jobs": ["Redis", "Node Cron", "BullMQ"],
-    "Tools": ["Git", "GitHub", "VS Code", "Chrome DevTools", "Figma"],
-    "Project Exposure": ["MongoDB", "Firebase Auth", "Stripe", "Recharts", "GSAP", "shadcn/ui"]
+    "Backend & APIs": ["C#", "ASP.NET Core", "Node.js", "Express.js", "REST APIs", "JWT Authentication", "RBAC"],
+    "Data & Persistence": ["SQL Server", "PostgreSQL", "MongoDB", "Entity Framework Core", "Prisma ORM"],
+    "Forms & State Management": ["Zod", "React Hook Form", "TanStack Form", "TanStack Query"],
+    "Caching & Background Jobs": ["Redis", "BullMQ", "Node Cron"],
+    "Testing & Quality Engineering": ["Playwright", "Postman", "Swagger", "API Testing", "E2E Automation"],
+    "DevOps & Development Tools": ["Git", "GitHub", "Docker", "VS Code", "Chrome DevTools"],
+    "UI & Project Integrations": ["Figma", "Firebase Auth", "Stripe", "bKash", "Recharts", "GSAP", "shadcn/ui"]
+  },
+  "agenticEngineering": {
+    "categories": {
+      "AI Coding Agents": ["OpenAI Codex", "Antigravity", "OpenCode", "AMP"],
+      "Specification-Driven Development": ["OpenSpec", "Kiro Spec", "Github Spec Kit"],
+      "Agent & Tool Integration": ["Model Context Protocol (MCP)", "Playwright MCP"],
+      "Agent Extensibility": ["Agent Skills", "Plugins", "Custom Tools"],
+      "Agent Orchestration": ["Conductor", "Multi-Agent Workflows"],
+      "Agentic Workflows": ["Context Engineering", "Ralph Loop", "Human-in-the-Loop"],
+      "Automated Verification": ["Agent-assisted Testing", "Code Review", "Automated Validation"]
+    },
+    "exploring": [
+      "OpenCode", "Model Context Protocol (MCP)", "Playwright MCP", "Agent Skills", "Plugins", "Custom Tools",
+      "Conductor", "Context Engineering", "Ralph Loop", "Agent-assisted Testing", "Automated Validation"
+    ]
   },
   "projects": [
+    {
+      "slug": "assessflow",
+      "name": "AssessFlow",
+      "image": "/projects/AssessFlow technical hiring platform.png",
+      "imageAlt": "AssessFlow technical assessment platform, showing the landing page and admin dashboard",
+      "tagline": "Online Assessment & Recruitment Platform",
+      "description": "Role-based recruitment assessment platform for assessment creation, candidate attempts, evaluation, reporting, and payment-based credit management.",
+      "tech": ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "TanStack Query", "TanStack Form", "Zod", "Node.js", "Express.js", "Prisma", "PostgreSQL", "Redis", "JWT"],
+      "features": [
+        "Developed candidate assessment flows with MCQ, written, and coding questions, autosave and resume support, final submission, and result viewing.",
+        "Built recruiter workflows for company management, problem creation, assessment setup, candidate invitations, submission review, manual evaluation, reports, billing, and payments.",
+        "Payment-based credits for assessment access."
+      ],
+      "links": {
+        "live": "https://assess-flow-frontend.vercel.app/",
+        "client": "https://github.com/robinahmed12/Assess-flow-frontend",
+        "server": "https://github.com/robinahmed12/Assess-flow-beckend"
+      }
+    },
+    {
+      "slug": "deliverix",
+      "name": "Deliverix",
+      "image": "/projects/deleverix-2.png",
+      "tagline": "Delivery Management System",
+      "description": "Full-stack operations platform for orders, dispatch, drivers, delivery tracking, proof of delivery, reporting, notifications, and audit activity.",
+      "tech": ["Next.js", "TypeScript", "Express.js", "Prisma", "PostgreSQL", "Tailwind CSS", "shadcn/ui", "React Hook Form", "Zod", "TanStack Query", "Node.js", "JWT"],
+      "features": [
+        "Dispatch tools for assigning drivers to ready orders and following the assignment lifecycle.",
+        "Order status timelines, delivery tracking, and proof-of-delivery review.",
+        "Operations reporting and searchable audit logs, backed by a typed REST API."
+      ],
+      "links": {
+        "live": "https://deliverix-web-client.vercel.app/",
+        "client": "https://github.com/robinahmed12/deliverix-web-client",
+        "server": "https://github.com/robinahmed12/deliverix-beckend"
+      }
+    },
     {
       "slug": "gearup",
       "name": "GearUp",
@@ -49,42 +102,6 @@
         "live": "https://gearup-frontend-three.vercel.app/",
         "client": "https://github.com/robinahmed12/gear-up-frontend",
         "server": "https://github.com/robinahmed12/gear-up"
-      }
-    },
-    {
-      "slug": "deliverix",
-      "name": "Deliverix",
-      "image": "/projects/deleverix-2.png",
-      "tagline": "Delivery Management System",
-      "description": "Full-stack operations platform for orders, dispatch, drivers, delivery tracking, proof of delivery, reporting, notifications, and audit activity.",
-      "tech": ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "React Hook Form", "Zod", "TanStack Query", "Node.js", "Express.js", "Prisma", "PostgreSQL", "JWT", "Stripe"],
-      "features": [
-        "Secure user authentication with email/password and Google (JWT-based).",
-        "Report, browse, and manage lost or found items with image uploads.",
-        "Search and filter items by category, location, and posting date."
-      ],
-      "links": {
-        "live": "https://deliverix-web-client.vercel.app/",
-        "client": "https://github.com/robinahmed12/deliverix-web-client",
-        "server": "https://github.com/robinahmed12/deliverix-beckend"
-      }
-    },
-    {
-      "slug": "assessflow",
-      "name": "AssessFlow",
-      "image": "/projects/Screenshot 2026-09-19 152452.png",
-      "tagline": "Online Assessment & Recruitment Platform",
-      "description": "Role-based recruitment assessment platform for assessment creation, candidate attempts, evaluation, reporting, and payment-based credit management.",
-      "tech": ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "TanStack Query", "TanStack Form", "Zod", "Node.js", "Express.js", "Prisma", "PostgreSQL", "Redis", "JWT"],
-      "features": [
-        "Developed candidate assessment flows with MCQ, written, and coding questions, autosave and resume support, final submission, and result viewing.",
-        "Built recruiter workflows for company management, problem creation, assessment setup, candidate invitations, submission review, manual evaluation, reports, billing, and payments.",
-        "Skill, budget, and deadline-based filtering for task and freelancer discovery."
-      ],
-      "links": {
-        "live": "https://assess-flow-frontend.vercel.app/",
-        "client": "https://github.com/robinahmed12/Assess-flow-frontend",
-        "server": "https://github.com/robinahmed12/Assess-flow-beckend"
       }
     },
     {
@@ -106,24 +123,6 @@
       }
     },
     {
-      "slug": "lostralink",
-      "name": "LostraLink",
-      "image": "/projects/lostralink.png",
-      "tagline": "Lost & Found Web Platform",
-      "description": "A full-stack MERN app for reporting, searching, and recovering lost items, enabling real-time communication between finders and seekers through a user-friendly platform.",
-      "tech": ["React.js", "Tailwind CSS", "Express.js", "MongoDB", "JWT", "Firebase Auth"],
-      "features": [
-        "Secure user authentication with email/password and Google (JWT-based).",
-        "Report, browse, and manage lost or found items with image uploads.",
-        "Search and filter items by category, location, and posting date."
-      ],
-      "links": {
-        "live": "https://lostralink-auth.web.app/",
-        "client": "https://github.com/robinahmed12/lostralink-client-side",
-        "server": "https://github.com/robinahmed12/lostralink-server-side"
-      }
-    },
-    {
       "slug": "freelanzia",
       "name": "Freelanzia",
       "image": "/projects/freelanzia.png",
@@ -139,6 +138,24 @@
         "live": "https://freelanzia-auth.web.app/",
         "client": "https://github.com/robinahmed12/freelanzia-client-side",
         "server": "https://github.com/robinahmed12/freelanzia-server-side"
+      }
+    },
+    {
+      "slug": "lostralink",
+      "name": "LostraLink",
+      "image": "/projects/lostralink.png",
+      "tagline": "Lost & Found Web Platform",
+      "description": "A full-stack MERN app for reporting, searching, and recovering lost items, enabling real-time communication between finders and seekers through a user-friendly platform.",
+      "tech": ["React.js", "Tailwind CSS", "Express.js", "MongoDB", "JWT", "Firebase Auth"],
+      "features": [
+        "Secure user authentication with email/password and Google (JWT-based).",
+        "Report, browse, and manage lost or found items with image uploads.",
+        "Search and filter items by category, location, and posting date."
+      ],
+      "links": {
+        "live": "https://lostralink-auth.web.app/",
+        "client": "https://github.com/robinahmed12/lostralink-client-side",
+        "server": "https://github.com/robinahmed12/lostralink-server-side"
       }
     }
   ],

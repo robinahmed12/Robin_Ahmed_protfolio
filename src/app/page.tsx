@@ -1,108 +1,202 @@
-"use client";
-
-import { useCallback, useEffect, useRef, useState } from "react";
-import db from "@/data/db.json";
-import Sidebar from "@/components/Sidebar";
-import NavTabs, { TabId } from "@/components/NavTabs";
-import AboutPanel from "@/components/panels/AboutPanel";
-import ExperiencePanel from "@/components/panels/ExperiencePanel";
-import SkillsPanel from "@/components/panels/SkillsPanel";
+import Image from "next/image";
+import { ArrowDown, ArrowDownToLine, ArrowRight, ArrowUp, ArrowUpRight, MapPin } from "lucide-react";
+import ContactActions from "@/components/ContactActions";
+import ContactFormDialog from "@/components/ContactFormDialog";
+import SectionNav from "@/components/SectionNav";
+import ThemeToggle from "@/components/ThemeToggle";
 import PortfolioPanel from "@/components/panels/PortfolioPanel";
-import ContactPanel from "@/components/panels/ContactPanel";
+import SkillsPanel from "@/components/panels/SkillsPanel";
+import db from "@/data/db.json";
 
-const sectionIds: TabId[] = [
-  "about",
-  "experience",
-  "skills",
-  "portfolio",
-  "contact",
+const focusAreas = [
+  "Agentic Engineering",
+  "Spec-Driven Development",
+  "Multi-Agent Orchestration",
+  "AI-Driven SDLC",
 ];
 
-const sectionClass =
-  "scroll-mt-24 rounded-4xl bg-card p-6 text-card-foreground shadow-md ring-1 ring-foreground/5 dark:ring-foreground/10 sm:p-8";
+const workflow = [
+  ["Requirements", "Clarify the problem, constraints, and what success looks like."],
+  ["Specification", "Use OpenSpec to record intended behavior and acceptance criteria."],
+  ["Architecture", "Define component boundaries, API contracts, and data flows."],
+  ["Agentic Implementation", "Scope tasks for Codex and Antigravity. Coordinate parallel work around shared contracts."],
+  ["Testing", "Check the implementation against the specification and cover edge cases."],
+  ["Review", "Inspect diffs, test evidence, and trade-offs before approving changes."],
+  ["Delivery", "Integrate the reviewed changes and verify the release."],
+];
 
 export default function Home() {
-  const [active, setActive] = useState<TabId>("about");
-  const lockUntil = useRef(0);
-
-  // Scrollspy: the section whose top has passed 40% of the viewport is active.
-  const sync = useCallback(() => {
-    if (Date.now() < lockUntil.current) return;
-    const line = window.innerHeight * 0.4;
-    let current: TabId = sectionIds[0];
-    for (const id of sectionIds) {
-      const el = document.getElementById(id);
-      if (el && el.getBoundingClientRect().top <= line) current = id;
-    }
-    // The last section is short; pin it once the page bottoms out.
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-      current = sectionIds[sectionIds.length - 1];
-    }
-    setActive(current);
-  }, []);
-
-  useEffect(() => {
-    sync();
-    window.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    return () => {
-      window.removeEventListener("scroll", sync);
-      window.removeEventListener("resize", sync);
-    };
-  }, [sync]);
-
-  const handleNavChange = (id: TabId) => {
-    setActive(id);
-    // Let the smooth scroll finish before scrollspy takes over again.
-    lockUntil.current = Date.now() + 800;
-    window.setTimeout(sync, 850);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
+  const { profile } = db;
 
   return (
-    <div className="min-h-dvh bg-muted/60 dark:bg-background">
-      <div className="mx-auto max-w-6xl px-5 py-8 sm:py-12">
-        <div className="grid gap-6 sm:grid-cols-[280px_1fr]">
-          <div className="sm:sticky sm:top-8 sm:h-fit">
-            <Sidebar profile={db.profile} />
-          </div>
-
-          <div className="min-w-0">
-            <div className="sticky top-4 z-10">
-              <NavTabs active={active} onChange={handleNavChange} />
-            </div>
-
-            <main className="mt-6 space-y-6">
-              <section id="about" className={sectionClass}>
-                <AboutPanel
-                  objective={db.profile.objective}
-                  strengths={db.professionalStrengths}
-                  softSkills={db.softSkills}
-                />
-              </section>
-
-              <section id="experience" className={sectionClass}>
-                <ExperiencePanel
-                  experience={db.experience}
-                  languages={db.languages}
-                />
-              </section>
-
-              <section id="skills" className={sectionClass}>
-                <SkillsPanel skills={db.skills} />
-              </section>
-
-              <section id="portfolio" className={sectionClass}>
-                <PortfolioPanel projects={db.projects} />
-              </section>
-
-              <section id="contact" className={sectionClass}>
-                <ContactPanel profile={db.profile} />
-              </section>
-            </main>
-          </div>
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header">
+        <div className="wrap header-inner">
+          <a href="#top" className="wordmark" aria-label="Robin Ahmed, home">
+            <span className="monogram" aria-hidden="true">RA</span>
+            <span>{profile.name}</span>
+          </a>
+          <SectionNav />
+          <ThemeToggle />
         </div>
-      </div>
-    </div>
+      </header>
+
+      <main id="main" tabIndex={-1}>
+        <section className="wrap" aria-labelledby="hero-heading">
+          <div className="hero">
+            <div className="hero-content">
+              <p className="kicker identity"><span aria-hidden="true" />{profile.name} / Software Engineer</p>
+              <h1 id="hero-heading">
+                Building reliable software.{" "}
+                <em>Engineering with AI.</em>
+              </h1>
+              <p className="hero-summary">
+                I build and maintain web applications. I use AI during implementation and check the results through testing and review.
+              </p>
+              <div className="action-row">
+                <a className="action action-primary" href="#portfolio">Explore My Work <ArrowDown aria-hidden="true" /></a>
+                <a className="action action-outline" href="/docs/Resume_of_Robin_Ahmed_.pdf" download="Robin_Ahmed_Resume.pdf">
+                  Download Resume <ArrowDownToLine aria-hidden="true" />
+                </a>
+              </div>
+              <div className="social-links mt-2">
+                <a href={profile.github} target="_blank" rel="noreferrer" className="text-link">GitHub <ArrowUpRight aria-hidden="true" /></a>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="text-link">LinkedIn <ArrowUpRight aria-hidden="true" /></a>
+              </div>
+            </div>
+            <figure className="portrait">
+              <div className="portrait-frame">
+                <div className="portrait-crop">
+                  <Image
+                    src="/IMG-20260726-WA0002(1)---.JPG"
+                    alt="Robin Ahmed"
+                    width={3120}
+                    height={4160}
+                    preload
+                    sizes="(max-width: 420px) 130vw, (max-width: 680px) 530px, (max-width: 1000px) 67vw, 690px"
+                  />
+                </div>
+              </div>
+              <figcaption className="kicker"><MapPin aria-hidden="true" /> {profile.location}</figcaption>
+            </figure>
+          </div>
+
+          <div className="focus-strip">
+            <p className="kicker">Engineering focus</p>
+            <ul>
+              {focusAreas.map((area) => <li key={area}>{area}</li>)}
+            </ul>
+          </div>
+        </section>
+
+        <section className="section wrap split-section about" id="about" aria-labelledby="about-heading">
+          <h2 id="about-heading">About me<span>.</span></h2>
+          <div className="about-copy">
+            <p className="about-lead">I’m Robin, a software developer based in Dhaka, Bangladesh.</p>
+            <p>I build and maintain web applications across the stack. My work spans Angular interfaces, REST API integration, and backend development with .NET Core and Entity Framework Core. My personal projects also use React, Next.js, Node.js, and PostgreSQL.</p>
+            <p>I care about code that teammates can understand and change. I start by making requirements explicit and work with developers and QA to check that the result does what we agreed it should.</p>
+            <p className="kicker languages">{db.languages.map(({ name, level }) => `${name} · ${level}`).join(" / ")}</p>
+          </div>
+        </section>
+
+        <section className="section experience-band" id="experience" aria-labelledby="experience-heading">
+          <div className="wrap split-section">
+            <h2 id="experience-heading">Professional<br />experience<span>.</span></h2>
+            <ol className="timeline">
+              {db.experience.map((job) => (
+                <li key={job.company}>
+                  <p className="kicker">{job.period}</p>
+                  <h3>{job.title}</h3>
+                  <p className="company">{job.company}</p>
+                  <ul>{job.points.map((point) => <li key={point}>{point}</li>)}</ul>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <SkillsPanel
+          id="skills"
+          title="Engineering toolkit"
+          description="Technologies, frameworks, and tools I use to build, test, and deliver software."
+          skills={db.skills}
+        />
+
+        <SkillsPanel
+          id="agentic-engineering"
+          title="Agentic engineering"
+          description="AI agents, specification-driven workflows, and intelligent automation tools I use to accelerate software engineering."
+          skills={db.agenticEngineering.categories}
+          exploring={db.agenticEngineering.exploring}
+        />
+
+        <section className="wrap section selected-work" id="portfolio" aria-labelledby="work-heading">
+          <div className="section-intro">
+            <h2 id="work-heading">Selected work<span>.</span></h2>
+            <p>Full-stack applications for equipment rentals, delivery operations, recruitment, and more.</p>
+          </div>
+          <PortfolioPanel projects={db.projects} />
+        </section>
+
+        <section className="dark-band section" id="approach" aria-labelledby="approach-heading">
+          <div className="wrap">
+            <div className="section-intro">
+              <div>
+                <p className="kicker">Engineering approach</p>
+                <h2 id="approach-heading">From requirements<br />to release<span>.</span></h2>
+              </div>
+              <p>I use specs to give agents a shared understanding of the work. I keep architecture decisions, review, and release approval in human hands.</p>
+            </div>
+            <ol className="workflow">
+              {workflow.map(([stage, description], index) => (
+                <li key={stage}>
+                  <div className="step-marker" aria-hidden="true">
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    {index < workflow.length - 1 && <ArrowRight size={15} />}
+                  </div>
+                  <h3>{stage}</h3>
+                  <p>{description}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="review-note"><strong>Human oversight</strong> Review the spec before implementation and check the evidence before release.</p>
+          </div>
+        </section>
+
+        <section className="section dark-band contact" id="contact" aria-labelledby="contact-heading">
+          <div className="wrap split-section">
+            <div>
+              <p className="kicker">Contact</p>
+              <h2 id="contact-heading">Let’s talk<span>.</span></h2>
+              <p className="section-note">Open to software engineering roles and freelance projects.</p>
+              <ContactFormDialog recipientEmail={profile.email} />
+            </div>
+            <dl className="contact-list">
+              <div><dt className="kicker">Email</dt><dd>
+                <ContactActions type="email" value={profile.email} triggerClassName="contact-link">
+                  {profile.email} <ArrowUpRight aria-hidden="true" />
+                </ContactActions>
+              </dd></div>
+              <div><dt className="kicker">Phone</dt><dd>
+                <ContactActions type="phone" value={profile.phone} triggerClassName="contact-link">
+                  {profile.phone} <ArrowUpRight aria-hidden="true" />
+                </ContactActions>
+              </dd></div>
+              <div><dt className="kicker">Elsewhere</dt><dd className="social-links">
+                <a href={profile.github} target="_blank" rel="noreferrer" className="contact-link">GitHub <ArrowUpRight aria-hidden="true" /></a>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="contact-link">LinkedIn <ArrowUpRight aria-hidden="true" /></a>
+              </dd></div>
+            </dl>
+          </div>
+        </section>
+      </main>
+      <footer className="dark-band page-footer">
+        <div className="wrap footer-inner">
+          <p>{profile.name} <span aria-hidden="true">/</span> {profile.location}</p>
+          <a href="#top">Back to top <ArrowUp aria-hidden="true" size={15} /></a>
+        </div>
+      </footer>
+    </>
   );
 }

@@ -1,30 +1,54 @@
-import { Badge } from "@/components/ui/badge";
 import TechIcon from "@/components/TechIcon";
-import PanelTitle from "./PanelTitle";
 
 export default function SkillsPanel({
+  id,
+  title,
+  description,
   skills,
+  exploring = [],
 }: {
+  id: string;
+  title: string;
+  description: string;
   skills: Record<string, string[]>;
+  exploring?: string[];
 }) {
+  const headingId = `${id}-heading`;
+
   return (
-    <div>
-      <PanelTitle>Skills</PanelTitle>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section className="section wrap split-section toolkit-section" id={id} aria-labelledby={headingId}>
+      <div>
+        <h2 id={headingId}>{title}<span>.</span></h2>
+        <p className="section-note">{description}</p>
+        {exploring.length > 0 && (
+          <p className="toolkit-legend"><span aria-hidden="true">*</span> Currently exploring</p>
+        )}
+      </div>
+      <dl className="toolkit">
         {Object.entries(skills).map(([category, list]) => (
-          <div key={category} className="rounded-3xl bg-muted/60 p-5 dark:bg-muted/40">
-            <p className="text-[13px] font-semibold">{category}</p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {list.map((skill) => (
-                <Badge key={skill} variant="outline" className="h-auto whitespace-normal py-0.5">
-                  <TechIcon skill={skill} data-icon="inline-start" />
-                  {skill}
-                </Badge>
-              ))}
-            </div>
+          <div key={category}>
+            <dt>{category}</dt>
+            <dd>
+              <ul className="toolkit-items" role="list">
+                {list.map((skill) => (
+                  <li key={skill}>
+                    <TechIcon skill={skill} />
+                    <span>
+                      {skill}
+                      {exploring.includes(skill) && (
+                        <>
+                          <sup aria-hidden="true">*</sup>
+                          <span className="sr-only"> (currently exploring)</span>
+                        </>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </dd>
           </div>
         ))}
-      </div>
-    </div>
+      </dl>
+    </section>
   );
 }
