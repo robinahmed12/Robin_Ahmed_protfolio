@@ -134,20 +134,17 @@
   justify-self: start;
   display: inline-flex;
   align-items: center;
-  gap: .75rem;
+  gap: .55rem;
   font: 700 1.08rem/1 var(--font-heading);
   white-space: nowrap;
 }
 
 .monogram {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  background: var(--action-bg);
-  color: var(--action-ink);
-  font-size: .89rem;
-  letter-spacing: -.075em;
+  display: block;
+  width: 2.6rem;
+  height: auto;
+  flex: none;
+  color: var(--accent);
 }
 
 .header-inner nav {
@@ -328,7 +325,7 @@ h2 span { color: var(--clay); }
 }
 
 .section { padding-block: clamp(3.5rem, 7.5vw, 7rem); }
-.selected-work { padding-top: clamp(3.25rem, 5vw, 4.5rem); }
+.selected-work { padding-block: clamp(3.25rem, 5vw, 4.5rem) clamp(1rem, 2.2vw, 2rem); }
 .section-intro, .split-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -532,6 +529,27 @@ h2 span { color: var(--clay); }
   object-fit: contain;
   color: var(--tech-icon-brand, var(--ink));
 }
+
+.education-section {
+  padding-block: clamp(1rem, 2.2vw, 2rem) clamp(2.75rem, 4.5vw, 4rem);
+  row-gap: 1rem;
+}
+.education-section h2 {
+  max-width: 21ch;
+  font-size: clamp(2rem, 3.2vw, 3rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.education-section .toolkit > div { padding-block: .75rem; }
+.education-courses { display: grid; gap: .3rem; }
+.education-section .kicker + .education-courses { margin-top: .4rem; }
+.education-courses a {
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: .22em;
+}
+.education-courses a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.education-provider { color: var(--quiet); }
 
 .experience-band { background: var(--tint); border-block: 1px solid var(--line); }
 .timeline {

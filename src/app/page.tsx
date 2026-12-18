@@ -25,6 +25,39 @@ const workflow = [
   ["Delivery", "Integrate the reviewed changes and verify the release."],
 ];
 
+const coursework = [
+  {
+    title: "Angular Signals",
+    instructor: "Vasco Cavalheiro",
+    provider: "Udemy",
+    href: "https://www.udemy.com/course/angular-signals/",
+  },
+  {
+    title: "RxJS and Observables",
+    instructor: "Jurek Wozniak",
+    provider: "Udemy",
+    href: "https://www.udemy.com/course/rxjs-and-observables/",
+  },
+  {
+    title: "Angular – The Complete Guide",
+    instructor: "Maximilian Schwarzmüller",
+    provider: "Udemy",
+    href: "https://www.udemy.com/course/the-complete-guide-to-angular-2/",
+  },
+  {
+    title: "AI Coder: From Vibe Coder to Agentic Engineer",
+    instructor: "Ed Donner",
+    provider: "Udemy",
+    href: "https://www.udemy.com/course/ai-coder-from-vibe-coder-to-agentic-engineer/",
+  },
+  {
+    title: "System Design and Application Architecture Workshop",
+    instructor: "HM Nayem",
+    provider: "Stack Learner",
+    href: "https://www.youtube.com/playlist?list=PL_XxuZqN0xVAiu5oODf-SmeXG2Y_RG2pz",
+  },
+];
+
 export default function Home() {
   const { profile } = db;
 
@@ -34,7 +67,9 @@ export default function Home() {
       <header className="site-header">
         <div className="wrap header-inner">
           <a href="#top" className="wordmark" aria-label="Robin Ahmed, home">
-            <span className="monogram" aria-hidden="true">RA</span>
+            <svg className="monogram" viewBox="0 14 64 36" aria-hidden="true" focusable="false">
+              <use href="/monogram.svg#ra-mark" />
+            </svg>
             <span>{profile.name}</span>
           </a>
           <SectionNav />
@@ -137,6 +172,42 @@ export default function Home() {
             <p>Full-stack applications for equipment rentals, delivery operations, recruitment, and more.</p>
           </div>
           <PortfolioPanel projects={db.projects} />
+        </section>
+
+        <section className="wrap split-section education-section" id="education" aria-labelledby="education-heading">
+          <h2 id="education-heading">Education &amp; Professional Development</h2>
+          <dl className="toolkit">
+            <div>
+              <dt>Education</dt>
+              <dd>
+                <p>Bachelor of Arts (B.A.)</p>
+                <p className="education-provider">Cumilla Victoria Degree College · 2021–2024</p>
+              </dd>
+            </div>
+            <div>
+              <dt>Certifications</dt>
+              <dd>
+                <p className="kicker">Programming Hero</p>
+                <ul className="education-courses" role="list">
+                  <li><a href="/Certificate/certificate.pdf" target="_blank" rel="noreferrer">Complete Web Development Course (PDF)</a></li>
+                  <li><a href="/Certificate/STN.jpg" target="_blank" rel="noreferrer">Soft-Tech Nexus Batch 7 (Certificate of Stellar)</a></li>
+                </ul>
+              </dd>
+            </div>
+            <div>
+              <dt>Additional Coursework &amp; Workshops</dt>
+              <dd>
+                <ul className="education-courses" role="list">
+                  {coursework.map(({ title, instructor, provider, href }) => (
+                    <li key={href}>
+                      <a href={href} target="_blank" rel="noreferrer">{title}</a>
+                      <span className="education-provider"> · {instructor}, {provider}</span>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          </dl>
         </section>
 
         <section className="dark-band section" id="approach" aria-labelledby="approach-heading">

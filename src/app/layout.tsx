@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Robin Ahmed | Software Engineering Portfolio",
   description:
     "Robin Ahmed is a software developer in Dhaka, Bangladesh. Explore his full-stack projects and spec-driven approach to agentic engineering.",
+  icons: { icon: { url: "/monogram.svg", type: "image/svg+xml", sizes: "any" } },
 };
 
 const themeInitScript = `

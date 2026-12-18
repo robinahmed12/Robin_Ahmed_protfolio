@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    svg { color: #3f654f; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #acbfa8; }
+    }
+  </style>
+  <defs>
+    <g id="ra-mark" transform="translate(.44 44.6) scale(.0507 -.0507)">
+      <path fill="currentColor" d="M70 0V496H194V440H212Q223 470 248.5 484T308 498H368V386H306Q258 386 227 360.5T196 282V0Z"/>
+      <path fill="currentColor" transform="translate(372)" d="M224-14Q171-14 129 4.5T62.5 58.5T38 145T62.5 230.5T130.5 282.5T230 300H366V328Q366 363 344 385.5T274 408T204 386.5T174 331L58 370Q70 408 96.5 439.5T167.5 490.5T276 510Q374 510 431 461T488 319V134Q488 104 516 104H556V0H472Q435 0 411 18T387 66V67H368Q364 55 350 35.5T306 1T224-14ZM246 88Q299 88 332.5 117.5T366 196V206H239Q204 206 184 191T164 149T185 105T246 88Z"/>
+      <path fill="#c77a52" transform="translate(928)" d="M150-14Q109-14 81.5 12.5T54 81T81.5 149.5T150 176T217 149.5T244 81T217 12.5T150-14Z"/>
+    </g>
+  </defs>
+  <use href="#ra-mark"/>
+</svg>
