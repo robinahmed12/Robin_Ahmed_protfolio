@@ -52,7 +52,7 @@ export default function Home() {
                 <em>Engineering with AI.</em>
               </h1>
               <p className="hero-summary">
-                I build and maintain web applications. I use AI during implementation and check the results through testing and review.
+                I build and maintain web applications with Angular, React, Next.js, Node.js, .NET Core, PostgreSQL, and SQL Server. I follow an AI-driven SDLC and verify changes through testing and code review.
               </p>
               <div className="action-row">
                 <a className="action action-primary" href="#portfolio">Explore My Work <ArrowDown aria-hidden="true" /></a>
