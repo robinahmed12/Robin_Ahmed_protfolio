@@ -405,6 +405,9 @@ h2 span { color: var(--clay); }
 .project-image img { object-fit: cover; object-position: top center; }
 .project-visual.project-visual-assessflow { aspect-ratio: auto; }
 .project-visual-assessflow .project-image { aspect-ratio: 1.5; }
+.project-visual.project-visual-deliverix { aspect-ratio: auto; }
+.project-visual-deliverix .project-image { aspect-ratio: 1.5; }
+.project-visual-deliverix .project-image img { object-fit: contain; }
 .project h3 { margin-top: .35rem; font-size: clamp(2.3rem, 4.2vw, 4.1rem); line-height: 1; }
 .project-description { color: var(--quiet); margin-top: .85rem; }
 .project-contributions {

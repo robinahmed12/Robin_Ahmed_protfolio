@@ -15,11 +15,10 @@
       "title": "Software Developer",
       "period": "Aug 2025 — Present",
       "points": [
-        "Build and maintain production-level Angular features using reusable components, services, and modules while following team coding standards.",
-        "Integrate REST APIs and handle data flow between frontend and backend.",
-        "Contribute to backend development using .NET Core and Entity Framework Core (EF Core), including API development, business logic implementation, and database operations.",
-        "Collaborate with senior developers, QA, and team members using Git.",
-        "Gain experience with real-world software development lifecycle (SDLC)."
+        "Q-Smart ERP: Develop and maintain Angular and TypeScript features, integrate REST APIs, and contribute to .NET Core/C# endpoints, business logic, and Entity Framework Core database operations.",
+        "Smart QMS: Build and maintain features for a Jira-style application using Angular components, services, and Signals; collaborate with the team to implement business requirements.",
+        "Materials Direct: Develop and run automated unit and end-to-end tests; identify, report, and validate defects; handle minor bug fixes and maintenance while collaborating with developers to improve software quality.",
+        "Software Testing & Automation: Develop and execute unit and end-to-end automated tests, validate workflows, investigate defects, and collaborate with developers and QA to improve software quality."
       ]
     }
   ],
@@ -54,13 +53,13 @@
       "name": "AssessFlow",
       "image": "/projects/AssessFlow technical hiring platform.png",
       "imageAlt": "AssessFlow technical assessment platform, showing the landing page and admin dashboard",
-      "tagline": "Online Assessment & Recruitment Platform",
-      "description": "Role-based recruitment assessment platform for assessment creation, candidate attempts, evaluation, reporting, and payment-based credit management.",
+      "tagline": "Assessment Management Platform",
+      "description": "Manages assessment creation, candidate invitations, credit-based access, timed exams, evaluation, and results.",
       "tech": ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "TanStack Query", "TanStack Form", "Zod", "Node.js", "Express.js", "Prisma", "PostgreSQL", "Redis", "JWT"],
       "features": [
-        "Developed candidate assessment flows with MCQ, written, and coding questions, autosave and resume support, final submission, and result viewing.",
-        "Built recruiter workflows for company management, problem creation, assessment setup, candidate invitations, submission review, manual evaluation, reports, billing, and payments.",
-        "Payment-based credits for assessment access."
+        "Prisma transactions keep credit deduction and invitation creation atomic while preventing duplicate attempts.",
+        "Server-side validation enforces exam timers and attempt expiration; submissions are atomic to protect assessment integrity.",
+        "MCQs are scored automatically; coding and written answers support manual evaluation, with results calculated automatically."
       ],
       "links": {
         "live": "https://assess-flow-frontend.vercel.app/",
@@ -71,14 +70,14 @@
     {
       "slug": "deliverix",
       "name": "Deliverix",
-      "image": "/projects/Deliverix Delivery Dashboard Showcase.png",
-      "tagline": "Delivery Management System",
-      "description": "Full-stack operations platform for orders, dispatch, drivers, delivery tracking, proof of delivery, reporting, notifications, and audit activity.",
+      "image": "/projects/Deliverix-showcase.png",
+      "tagline": "Delivery Management Platform",
+      "description": "Manages the delivery lifecycle from orders and driver dispatch through real-time tracking, proof of delivery, and operational reporting.",
       "tech": ["Next.js", "TypeScript", "Express.js", "Prisma", "PostgreSQL", "Tailwind CSS", "shadcn/ui", "React Hook Form", "Zod", "TanStack Query", "Node.js", "JWT"],
       "features": [
-        "Dispatch tools for assigning drivers to ready orders and following the assignment lifecycle.",
-        "Order status timelines, delivery tracking, and proof-of-delivery review.",
-        "Operations reporting and searchable audit logs, backed by a typed REST API."
+        "A RAG-powered customer assistant uses relevant order and delivery information to provide context-aware responses.",
+        "Validated status transitions support delivery attempts, rescheduling, and return-to-sender workflows while preserving order consistency.",
+        "The Transactional Outbox Pattern, retries, and idempotent jobs make notifications and assignment expiration reliable."
       ],
       "links": {
         "live": "https://deliverix-web-client.vercel.app/",

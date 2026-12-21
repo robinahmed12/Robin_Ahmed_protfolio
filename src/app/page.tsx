@@ -128,9 +128,9 @@ export default function Home() {
         <section className="section wrap split-section about" id="about" aria-labelledby="about-heading">
           <h2 id="about-heading">About me<span>.</span></h2>
           <div className="about-copy">
-            <p className="about-lead">I’m Robin, a software developer based in Dhaka, Bangladesh.</p>
-            <p>I build and maintain web applications across the stack. My work spans Angular interfaces, REST API integration, and backend development with .NET Core and Entity Framework Core. My personal projects also use React, Next.js, Node.js, and PostgreSQL.</p>
-            <p>I care about code that teammates can understand and change. I start by making requirements explicit and work with developers and QA to check that the result does what we agreed it should.</p>
+            <p className="about-lead">My background brings together full-stack development and software quality engineering.</p>
+            <p>Working across interfaces, APIs, and data flows has taught me to look beyond individual features and consider how a system behaves as a whole. My SDET experience reinforces that approach: clarify expected behavior, test edge cases, and trace failures to their cause.</p>
+            <p>I work closely with developers and QA to turn requirements into practical solutions. I value clear decisions, thoughtful reviews, and code that teammates can understand, maintain, and extend.</p>
             <p className="kicker languages">{db.languages.map(({ name, level }) => `${name} · ${level}`).join(" / ")}</p>
           </div>
         </section>
@@ -163,7 +163,6 @@ export default function Home() {
           title="Agentic engineering"
           description="AI agents, specification-driven workflows, and intelligent automation tools I use to accelerate software engineering."
           skills={db.agenticEngineering.categories}
-          exploring={db.agenticEngineering.exploring}
         />
 
         <section className="wrap section selected-work" id="portfolio" aria-labelledby="work-heading">

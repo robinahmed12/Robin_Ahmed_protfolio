@@ -5,13 +5,11 @@ export default function SkillsPanel({
   title,
   description,
   skills,
-  exploring = [],
 }: {
   id: string;
   title: string;
   description: string;
   skills: Record<string, string[]>;
-  exploring?: string[];
 }) {
   const headingId = `${id}-heading`;
 
@@ -20,9 +18,6 @@ export default function SkillsPanel({
       <div>
         <h2 id={headingId}>{title}<span>.</span></h2>
         <p className="section-note">{description}</p>
-        {exploring.length > 0 && (
-          <p className="toolkit-legend"><span aria-hidden="true">*</span> Currently exploring</p>
-        )}
       </div>
       <dl className="toolkit">
         {Object.entries(skills).map(([category, list]) => (
@@ -33,15 +28,7 @@ export default function SkillsPanel({
                 {list.map((skill) => (
                   <li key={skill}>
                     <TechIcon skill={skill} />
-                    <span>
-                      {skill}
-                      {exploring.includes(skill) && (
-                        <>
-                          <sup aria-hidden="true">*</sup>
-                          <span className="sr-only"> (currently exploring)</span>
-                        </>
-                      )}
-                    </span>
+                    <span>{skill}</span>
                   </li>
                 ))}
               </ul>
