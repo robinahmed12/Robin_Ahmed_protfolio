@@ -71,7 +71,7 @@
     {
       "slug": "deliverix",
       "name": "Deliverix",
-      "image": "/projects/deleverix-2.png",
+      "image": "/projects/Deliverix Delivery Dashboard Showcase.png",
       "tagline": "Delivery Management System",
       "description": "Full-stack operations platform for orders, dispatch, drivers, delivery tracking, proof of delivery, reporting, notifications, and audit activity.",
       "tech": ["Next.js", "TypeScript", "Express.js", "Prisma", "PostgreSQL", "Tailwind CSS", "shadcn/ui", "React Hook Form", "Zod", "TanStack Query", "Node.js", "JWT"],
@@ -86,24 +86,7 @@
         "server": "https://github.com/robinahmed12/deliverix-beckend"
       }
     },
-    {
-      "slug": "gearup",
-      "name": "GearUp",
-      "image": "/projects/gearup.png",
-      "tagline": "Sports & Outdoor Equipment Rental Platform",
-      "description": "A full-stack Next.js rental platform where customers can browse and rent sports/outdoor equipment, providers manage gear and rental orders, and administrators oversee users, inventory, and rental activity.",
-      "tech": ["Next.js 16", "Express.js", "Prisma", "PostgreSQL", "TypeScript", "Tailwind CSS", "shadcn/ui", "TanStack Query", "React Hook Form", "Zod", "Stripe.js", "JWT", "Git/GitHub"],
-      "features": [
-        "Role-based authentication with Customer, Provider, and Admin access control using JWT and HTTP-only authentication cookies.",
-        "Equipment browsing, keyword search, category/price filtering, sorting, rental date and quantity selection, and rental order tracking.",
-        "Provider and Admin dashboards for inventory management, rental lifecycle management, user moderation, and Stripe payment processing."
-      ],
-      "links": {
-        "live": "https://gearup-frontend-three.vercel.app/",
-        "client": "https://github.com/robinahmed12/gear-up-frontend",
-        "server": "https://github.com/robinahmed12/gear-up"
-      }
-    },
+  
     {
       "slug": "campcare",
       "name": "CampCare",
@@ -120,42 +103,6 @@
         "live": "https://campcare-auth.web.app/",
         "client": "https://github.com/robinahmed12/campcare-clinet",
         "server": "https://github.com/robinahmed12/campcare-server"
-      }
-    },
-    {
-      "slug": "freelanzia",
-      "name": "Freelanzia",
-      "image": "/projects/freelanzia.png",
-      "tagline": "Freelance Tasks Platform",
-      "description": "A full-stack MERN app connecting freelancers and clients for task posting, bidding, and hiring, with real-time updates and skill-based matching.",
-      "tech": ["React.js", "Tailwind CSS", "Express.js", "MongoDB", "JWT", "Firebase Auth"],
-      "features": [
-        "Secure user authentication with email/password and Google (JWT-based).",
-        "Post tasks, place bids, and manage task status with real-time updates.",
-        "Skill, budget, and deadline-based filtering for task and freelancer discovery."
-      ],
-      "links": {
-        "live": "https://freelanzia-auth.web.app/",
-        "client": "https://github.com/robinahmed12/freelanzia-client-side",
-        "server": "https://github.com/robinahmed12/freelanzia-server-side"
-      }
-    },
-    {
-      "slug": "lostralink",
-      "name": "LostraLink",
-      "image": "/projects/lostralink.png",
-      "tagline": "Lost & Found Web Platform",
-      "description": "A full-stack MERN app for reporting, searching, and recovering lost items, enabling real-time communication between finders and seekers through a user-friendly platform.",
-      "tech": ["React.js", "Tailwind CSS", "Express.js", "MongoDB", "JWT", "Firebase Auth"],
-      "features": [
-        "Secure user authentication with email/password and Google (JWT-based).",
-        "Report, browse, and manage lost or found items with image uploads.",
-        "Search and filter items by category, location, and posting date."
-      ],
-      "links": {
-        "live": "https://lostralink-auth.web.app/",
-        "client": "https://github.com/robinahmed12/lostralink-client-side",
-        "server": "https://github.com/robinahmed12/lostralink-server-side"
       }
     }
   ],
