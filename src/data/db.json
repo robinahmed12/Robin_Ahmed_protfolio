@@ -84,25 +84,6 @@
         "client": "https://github.com/robinahmed12/deliverix-web-client",
         "server": "https://github.com/robinahmed12/deliverix-beckend"
       }
-    },
-  
-    {
-      "slug": "campcare",
-      "name": "CampCare",
-      "image": "/projects/campcare.png",
-      "tagline": "Medical Camp Management System",
-      "description": "A full-stack MERN app for organizing and participating in medical camps. Features secure dashboards, Stripe payment integration, feedback, and real-time analytics.",
-      "tech": ["React.js", "Tailwind CSS", "GSAP", "Express.js", "MongoDB", "JWT", "Firebase Auth"],
-      "features": [
-        "Dynamic dashboards with Recharts-based analytics, search, sort, pagination.",
-        "Secure role-based access (JWT), protected routes.",
-        "Camp registration, feedback, and payment tracking with Stripe."
-      ],
-      "links": {
-        "live": "https://campcare-auth.web.app/",
-        "client": "https://github.com/robinahmed12/campcare-clinet",
-        "server": "https://github.com/robinahmed12/campcare-server"
-      }
     }
   ],
   "professionalStrengths": [
